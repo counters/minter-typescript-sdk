@@ -1,18 +1,18 @@
-# This workflow will run tests using node and then publish a package to GitHub Packages when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+# Builds and publishes the package to npm when a stable GitHub release is published.
+# Uses OIDC trusted publishing; no NPM_TOKEN is required.
 
 name: Publish to NPM via OIDC
 
 on:
   release:
-    types: [created]
-
-permissions:
-  id-token: write  # Required for OIDC
-  contents: read
+    types: [published]
 
 jobs:
   build:
+    # Publish only stable releases; prereleases would otherwise become "latest" on npm.
+    if: github.event.release.prerelease == false
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -48,6 +48,9 @@ jobs:
 
   publish-npm:
     needs: build
+    permissions:
+      contents: read
+      id-token: write  # Required for OIDC
     runs-on: ubuntu-latest
     environment: release
 
