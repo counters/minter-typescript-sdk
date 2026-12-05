@@ -16,6 +16,7 @@
   },
   "scripts": {
     "test": "jest",
+    "typecheck:ts7": "npm exec --yes --package=typescript@7.0.2 -- tsc --noEmit",
     "build": "tsc",
     "dev": "tsc --watch",
     "prettier": "prettier --write src/* test/*",
@@ -34,25 +35,22 @@
   "author": "webcounters (https://github.com/counters)",
   "license": "Apache-2.0",
   "devDependencies": {
-    "@types/big.js": "^6.2.2",
-    "@types/google-protobuf": "^3.7.2",
+    "@types/big.js": "^7.0.0",
     "@types/jest": "^30.0.0",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "^20.0.0",
-    "jest": "^30.3.0",
+    "@types/node": "^22.20.7",
+    "jest": "^30.5.2",
     "prettier": "^1.18.2",
-    "ts-jest": "^29.4.9",
+    "ts-jest": "^29.4.15",
     "ts-node": "^10.9.1",
-    "ts-proto": "^2.11.6",
+    "ts-proto": "^2.23.13",
     "tslint": "^5.20.0",
     "tslint-config-prettier": "^1.18.0",
-    "typescript": ">=5.0.0 <8.0.0"
+    "typescript": "~6.0.3"
   },
   "dependencies": {
-    "@bufbuild/protobuf": "^2.14.0",
-    "@grpc/grpc-js": ">=1.14.4",
-    "axios": "^1.20.0",
-    "big.js": "^7.0.1",
-    "google-protobuf": "^4.0.2"
+    "@bufbuild/protobuf": "^2.17.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "axios": "^1.22.0",
+    "big.js": "^7.0.1"
   }
 }
