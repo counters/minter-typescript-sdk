@@ -1,3 +1,6 @@
-# fake SyntaxError
-src/index.ts
-src/grpc.ts
+# Generated and build output
+src/generated/
+src/examples/
+lib/
+node_modules/
+package-lock.json

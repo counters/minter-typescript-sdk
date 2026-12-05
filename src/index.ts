@@ -9,8 +9,7 @@ export { default as ConvertAmount } from "./utils/ConvertAmount";
 export { default as ConvertSwapFrom } from "./convert/ConvertSwapFrom";
 export { default as Params } from "./Params";
 
-// prettier-ignore
-export * as Grpc from './grpc';
+export * as Grpc from "./grpc";
 
 export { MinterApi };
 // export { GrpcOptions, HttpOptions };

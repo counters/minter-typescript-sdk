@@ -3,21 +3,19 @@ import GrpcOptions from "./types/GrpcOptions";
 import MinterHttpApi from "./MinterHttpApi";
 import MinterGrpcApi from "./MinterGrpcApi";
 import {
-    CoinInfoResponse,
-    CoinInfoRequest,
-    AddressResponse,
-    AddressRequest,
-    EstimateCoinSellResponse,
-    SwapFrom,
-    BestTradeRequest,
-    BestTradeResponse,
-    EstimateCoinSellRequest,
-    CandidateResponse,
-    CandidateRequest,
-    CandidatesResponse,
-    CandidatesRequest,
-    BestTradeRequest_Type,
-    CandidatesRequest_CandidateStatus,
+  CoinInfoResponse,
+  CoinInfoRequest,
+  AddressResponse,
+  AddressRequest,
+  EstimateCoinSellResponse,
+  SwapFrom,
+  BestTradeResponse,
+  EstimateCoinSellRequest,
+  CandidateResponse,
+  CandidateRequest,
+  CandidatesResponse,
+  BestTradeRequest_Type,
+  CandidatesRequest_CandidateStatus
 } from "./generated/proto/resources";
 import Params from "./Params";
 import ConvertAmount from "./utils/ConvertAmount";
@@ -153,7 +151,6 @@ class MinterApi {
       return this.minterHttpApi!.getCandidatesGrpc(includeStakes, notShowStakes, candidateStatus, height, deadline);
     }
   }
-
 }
 
 export default MinterApi;

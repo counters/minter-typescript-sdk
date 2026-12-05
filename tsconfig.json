@@ -9,6 +9,7 @@
     "noImplicitAny": false,
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
+    "types": ["node", "jest"],
     "rootDir": "./src"
   },
   "include": ["src"],

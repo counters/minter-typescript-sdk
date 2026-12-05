@@ -13,8 +13,8 @@ import {
   EstimateCoinSellRequest,
   EstimateCoinSellResponse,
   SwapFrom,
-    BestTradeRequest_Type,
-    CandidatesRequest_CandidateStatus
+  BestTradeRequest_Type,
+  CandidatesRequest_CandidateStatus
 } from "./generated/proto/resources";
 import HttpOptions from "./types/HttpOptions";
 import JsonToGrpc from "./JsonToGrpc";
@@ -178,7 +178,7 @@ class MinterHttpApi {
     const swapFrom = this.convertSwapFrom.getName(request.swapFrom);
     if (swapFrom != null) params.push({ swap_from: swapFrom });
     // params.push({ route: request.getCoinIdToSell().toString() });
-    if(request.route) {
+    if (request.route) {
       request.route.forEach(value => {
         params.push({ route: value.toString() });
       });
@@ -222,7 +222,7 @@ class MinterHttpApi {
     return this.getCandidateGrpcByRequest(request, timeout);
   }
 
-  private httpGet(url: string, timeout: number | null = null): Promise<Record<string, Array<any>>> {
+  private httpGet(url: string, _timeout: number | null = null): Promise<Record<string, Array<any>>> {
     return new Promise<Record<string, Array<any>>>((resolve, reject) => {
       axios
         .get(url)
