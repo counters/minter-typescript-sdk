@@ -9,12 +9,12 @@ test("MinterApi().getCandidatesGrpc()", async () => {
 
   const include_stakes: boolean | null = null;
   const notShowStakes: boolean | null = null;
-    const candidateStatus: CandidatesRequest_CandidateStatus | null = null;
+  const candidateStatus: CandidatesRequest_CandidateStatus | null = null;
   const height: number | null = null;
   const timeout: number | null = null;
-    const grpcResult = await grpcMinterApi.getCandidatesGrpc(include_stakes, notShowStakes, candidateStatus, height, timeout);
-    // console.info(grpcResult);
-    const httpResult = await httpMinterApi.getCandidatesGrpc(include_stakes, notShowStakes, candidateStatus, height, timeout);
-    // console.info(httpResult);
+  const grpcResult = await grpcMinterApi.getCandidatesGrpc(include_stakes, notShowStakes, candidateStatus, height, timeout);
+  // console.info(grpcResult);
+  const httpResult = await httpMinterApi.getCandidatesGrpc(include_stakes, notShowStakes, candidateStatus, height, timeout);
+  // console.info(httpResult);
   expect(grpcResult).toEqual(httpResult);
 });

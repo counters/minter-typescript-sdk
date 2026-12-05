@@ -1,4 +1,3 @@
-import { StringValue, UInt64Value } from "./generated/proto/google/protobuf/wrappers";
 import {
   AddressBalance,
   AddressDelegatedBalance,
@@ -122,9 +121,7 @@ class JsonToGrpc {
   }
 
   public Candidates(value: Record<string, any>): CandidatesResponse {
-    const array: Array<CandidateResponse> = value.candidates.map((item: Record<string, any>) =>
-      this.Candidate(item)
-    );
+    const array: Array<CandidateResponse> = value.candidates.map((item: Record<string, any>) => this.Candidate(item));
     return CandidatesResponse.fromPartial({ candidates: array });
   }
 
@@ -134,4 +131,3 @@ class JsonToGrpc {
 }
 
 export default JsonToGrpc;
-

@@ -11,8 +11,8 @@ test("MinterApi().getCandidateGrpc()", async () => {
   const height: number | null = null;
   const timeout: number | null = null;
   const grpcResult = await grpcMinterApi.getCandidateGrpc(publicKey, notShowStakes, height, timeout);
-    // console.info(grpcResult);
+  // console.info(grpcResult);
   const httpResult = await httpMinterApi.getCandidateGrpc(publicKey, notShowStakes, height, timeout);
-    // console.info(httpResult);
+  // console.info(httpResult);
   expect(grpcResult).toEqual(httpResult);
 });
