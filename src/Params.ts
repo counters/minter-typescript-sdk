@@ -5,9 +5,18 @@ import {
   CandidateRequest,
   CandidatesRequest,
   CandidatesRequest_CandidateStatus,
+  CoinIdRequest,
   CoinInfoRequest,
   EstimateCoinSellRequest,
-  SwapFrom
+  EventsRequest,
+  LimitOrderRequest,
+  LimitOrdersRequest,
+  PriceCommissionRequest,
+  SwapFrom,
+  SwapPoolProviderRequest,
+  SwapPoolRequest,
+  SwapPoolsRequest,
+  ValidatorsRequest
 } from "./generated/proto/resources";
 
 class Params {
@@ -15,6 +24,13 @@ class Params {
     return CoinInfoRequest.fromPartial({
       symbol: symbol,
       height: height || undefined
+    });
+  }
+
+  public requestCoinInfoById(id: number, height: number | null = null): CoinIdRequest {
+    return CoinIdRequest.fromPartial({
+      id: id,
+      height: height ?? undefined
     });
   }
 
@@ -60,8 +76,8 @@ class Params {
       amount: amount,
       buyCoin: buy_coin,
       type: type,
-      maxDepth: max_depth || undefined,
-      height: height || undefined
+      maxDepth: max_depth ?? undefined,
+      height: height ?? undefined
     });
   }
 
@@ -84,6 +100,63 @@ class Params {
       notShowStakes: notShowStakes || undefined,
       status: candidateStatus || undefined,
       height: height || undefined
+    });
+  }
+
+  public requestEvents(height: number, search: string[] | null = null): EventsRequest {
+    return EventsRequest.fromPartial({
+      height: height,
+      search: search ?? []
+    });
+  }
+
+  public requestLimitOrder(orderId: number, height: number | null = null): LimitOrderRequest {
+    return LimitOrderRequest.fromPartial({
+      orderId: orderId,
+      height: height ?? undefined
+    });
+  }
+
+  public requestLimitOrders(ids: number[], height: number | null = null): LimitOrdersRequest {
+    return LimitOrdersRequest.fromPartial({
+      ids: ids,
+      height: height ?? undefined
+    });
+  }
+
+  public requestSwapPool(coin0: number, coin1: number, height: number | null = null): SwapPoolRequest {
+    return SwapPoolRequest.fromPartial({
+      coin0: coin0,
+      coin1: coin1,
+      height: height ?? undefined
+    });
+  }
+
+  public requestSwapPools(height: number | null = null, orders = false): SwapPoolsRequest {
+    return SwapPoolsRequest.fromPartial({
+      height: height ?? undefined,
+      orders: orders
+    });
+  }
+
+  public requestSwapPoolProvider(coin0: number, coin1: number, provider: string, height: number | null = null): SwapPoolProviderRequest {
+    return SwapPoolProviderRequest.fromPartial({
+      coin0: coin0,
+      coin1: coin1,
+      provider: provider,
+      height: height ?? undefined
+    });
+  }
+
+  public requestPriceCommission(height: number | null = null): PriceCommissionRequest {
+    return PriceCommissionRequest.fromPartial({
+      height: height ?? undefined
+    });
+  }
+
+  public requestValidators(height: number | null = null): ValidatorsRequest {
+    return ValidatorsRequest.fromPartial({
+      height: height ?? undefined
     });
   }
 }

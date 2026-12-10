@@ -10,9 +10,27 @@ import {
   CandidatesResponse,
   CoinInfoRequest,
   CoinInfoResponse,
+  CoinIdRequest,
   EstimateCoinSellRequest,
   EstimateCoinSellResponse,
+  EventsRequest,
+  EventsResponse,
+  LimitOrderRequest,
+  LimitOrderResponse,
+  LimitOrdersRequest,
+  LimitOrdersResponse,
+  NetInfoResponse,
+  PriceCommissionRequest,
+  PriceCommissionResponse,
+  StatusResponse,
   SwapFrom,
+  SwapPoolProviderRequest,
+  SwapPoolRequest,
+  SwapPoolResponse,
+  SwapPoolsRequest,
+  SwapPoolsResponse,
+  ValidatorsRequest,
+  ValidatorsResponse,
   BestTradeRequest_Type,
   CandidatesRequest_CandidateStatus
 } from "./generated/proto/resources";
@@ -39,6 +57,30 @@ class MinterHttpApi {
   constructor(httpOptions: HttpOptions) {
     this.httpOptions = httpOptions;
     this.nodeUrl = httpOptions.raw;
+  }
+
+  public getStatusJson(timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.nodeUrl + "status", timeout);
+  }
+
+  public getStatusGrpc(timeout: number | null = null): Promise<StatusResponse> {
+    return new Promise<StatusResponse>((resolve, reject) => {
+      this.getStatusJson(timeout)
+        .then(value => resolve(this.jsonToGrpc.Status(value)))
+        .catch(reject);
+    });
+  }
+
+  public getNetInfoJson(timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.nodeUrl + "net_info", timeout);
+  }
+
+  public getNetInfoGrpc(timeout: number | null = null): Promise<NetInfoResponse> {
+    return new Promise<NetInfoResponse>((resolve, reject) => {
+      this.getNetInfoJson(timeout)
+        .then(value => resolve(this.jsonToGrpc.NetInfo(value)))
+        .catch(reject);
+    });
   }
 
   public getCoinInfoGrpc(symbol: string, height: number | null = null, timeout: number | null = null): Promise<CoinInfoResponse> {
@@ -78,6 +120,57 @@ class MinterHttpApi {
   public getCoinInfoJson(symbol: string, height: number | null = null, timeout: number | null = null): Promise<Record<string, any>> {
     const request = this.params.requestCoinInfo(symbol, height);
     return this.httpGet(this.urlCoinInfo(request), timeout);
+  }
+
+  public getCoinInfoByIdJsonByRequest(request: CoinIdRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlCoinInfoById(request), timeout);
+  }
+
+  public getCoinInfoByIdGrpcByRequest(request: CoinIdRequest, timeout: number | null = null): Promise<CoinInfoResponse> {
+    return new Promise<CoinInfoResponse>((resolve, reject) => {
+      this.getCoinInfoByIdJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.CoinInfo(value)))
+        .catch(reject);
+    });
+  }
+
+  public getCoinInfoByIdGrpc(id: number, height: number | null = null, timeout: number | null = null): Promise<CoinInfoResponse> {
+    const request = this.params.requestCoinInfoById(id, height);
+    return this.getCoinInfoByIdGrpcByRequest(request, timeout);
+  }
+
+  public getPriceCommissionJsonByRequest(request: PriceCommissionRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlPriceCommission(request), timeout);
+  }
+
+  public getPriceCommissionGrpcByRequest(request: PriceCommissionRequest, timeout: number | null = null): Promise<PriceCommissionResponse> {
+    return new Promise<PriceCommissionResponse>((resolve, reject) => {
+      this.getPriceCommissionJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.PriceCommission(value)))
+        .catch(reject);
+    });
+  }
+
+  public getPriceCommissionGrpc(height: number | null = null, timeout: number | null = null): Promise<PriceCommissionResponse> {
+    const request = this.params.requestPriceCommission(height);
+    return this.getPriceCommissionGrpcByRequest(request, timeout);
+  }
+
+  public getValidatorsJsonByRequest(request: ValidatorsRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlValidators(request), timeout);
+  }
+
+  public getValidatorsGrpcByRequest(request: ValidatorsRequest, timeout: number | null = null): Promise<ValidatorsResponse> {
+    return new Promise<ValidatorsResponse>((resolve, reject) => {
+      this.getValidatorsJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.Validators(value)))
+        .catch(reject);
+    });
+  }
+
+  public getValidatorsGrpc(height: number | null = null, timeout: number | null = null): Promise<ValidatorsResponse> {
+    const request = this.params.requestValidators(height);
+    return this.getValidatorsGrpcByRequest(request, timeout);
   }
 
   public estimateCoinSellJsonByRequest(request: EstimateCoinSellRequest, timeout: number | null = null): Promise<Record<string, any>> {
@@ -131,10 +224,168 @@ class MinterHttpApi {
     return this.getBestTradeGrpcByRequest(request, timeout);
   }
 
+  public getEventsJsonByRequest(request: EventsRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlEvents(request), timeout);
+  }
+
+  public getEventsGrpcByRequest(request: EventsRequest, timeout: number | null = null): Promise<EventsResponse> {
+    return new Promise<EventsResponse>((resolve, reject) => {
+      this.getEventsJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.Events(value)))
+        .catch(reject);
+    });
+  }
+
+  public getEventsGrpc(height: number, search: string[] | null = null, timeout: number | null = null): Promise<EventsResponse> {
+    const request = this.params.requestEvents(height, search);
+    return this.getEventsGrpcByRequest(request, timeout);
+  }
+
+  public getLimitOrderJsonByRequest(request: LimitOrderRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlLimitOrder(request), timeout);
+  }
+
+  public getLimitOrderGrpcByRequest(request: LimitOrderRequest, timeout: number | null = null): Promise<LimitOrderResponse> {
+    return new Promise<LimitOrderResponse>((resolve, reject) => {
+      this.getLimitOrderJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.LimitOrder(value)))
+        .catch(reject);
+    });
+  }
+
+  public getLimitOrderGrpc(orderId: number, height: number | null = null, timeout: number | null = null): Promise<LimitOrderResponse> {
+    const request = this.params.requestLimitOrder(orderId, height);
+    return this.getLimitOrderGrpcByRequest(request, timeout);
+  }
+
+  public getLimitOrdersJsonByRequest(request: LimitOrdersRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlLimitOrders(request), timeout);
+  }
+
+  public getLimitOrdersGrpcByRequest(request: LimitOrdersRequest, timeout: number | null = null): Promise<LimitOrdersResponse> {
+    return new Promise<LimitOrdersResponse>((resolve, reject) => {
+      this.getLimitOrdersJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.LimitOrders(value)))
+        .catch(reject);
+    });
+  }
+
+  public getLimitOrdersGrpc(ids: number[], height: number | null = null, timeout: number | null = null): Promise<LimitOrdersResponse> {
+    const request = this.params.requestLimitOrders(ids, height);
+    return this.getLimitOrdersGrpcByRequest(request, timeout);
+  }
+
+  private urlLimitOrder(request: LimitOrderRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "limit_order/" + request.orderId, params);
+  }
+
+  private urlLimitOrders(request: LimitOrdersRequest): string {
+    const params: Array<Record<string, string>> = [];
+    request.ids.forEach(id => params.push({ ids: id.toString() }));
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "limit_orders", params);
+  }
+
+  public getSwapPoolJsonByRequest(request: SwapPoolRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlSwapPool(request), timeout);
+  }
+
+  public getSwapPoolGrpcByRequest(request: SwapPoolRequest, timeout: number | null = null): Promise<SwapPoolResponse> {
+    return new Promise<SwapPoolResponse>((resolve, reject) => {
+      this.getSwapPoolJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.SwapPool(value)))
+        .catch(reject);
+    });
+  }
+
+  public getSwapPoolGrpc(coin0: number, coin1: number, height: number | null = null, timeout: number | null = null): Promise<SwapPoolResponse> {
+    const request = this.params.requestSwapPool(coin0, coin1, height);
+    return this.getSwapPoolGrpcByRequest(request, timeout);
+  }
+
+  private urlSwapPool(request: SwapPoolRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "swap_pool/" + request.coin0 + "/" + request.coin1, params);
+  }
+
+  public getSwapPoolsJsonByRequest(request: SwapPoolsRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlSwapPools(request), timeout);
+  }
+
+  public getSwapPoolsGrpcByRequest(request: SwapPoolsRequest, timeout: number | null = null): Promise<SwapPoolsResponse> {
+    return new Promise<SwapPoolsResponse>((resolve, reject) => {
+      this.getSwapPoolsJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.SwapPools(value)))
+        .catch(reject);
+    });
+  }
+
+  public getSwapPoolsGrpc(height: number | null = null, orders = false, timeout: number | null = null): Promise<SwapPoolsResponse> {
+    const request = this.params.requestSwapPools(height, orders);
+    return this.getSwapPoolsGrpcByRequest(request, timeout);
+  }
+
+  private urlSwapPools(request: SwapPoolsRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    if (request.orders) params.push({ orders: "true" });
+    return this.url(this.nodeUrl + "swap_pools", params);
+  }
+
+  public getSwapPoolProviderJsonByRequest(request: SwapPoolProviderRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlSwapPoolProvider(request), timeout);
+  }
+
+  public getSwapPoolProviderGrpcByRequest(request: SwapPoolProviderRequest, timeout: number | null = null): Promise<SwapPoolResponse> {
+    return new Promise<SwapPoolResponse>((resolve, reject) => {
+      this.getSwapPoolProviderJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.SwapPool(value)))
+        .catch(reject);
+    });
+  }
+
+  public getSwapPoolProviderGrpc(coin0: number, coin1: number, provider: string, height: number | null = null, timeout: number | null = null): Promise<SwapPoolResponse> {
+    const request = this.params.requestSwapPoolProvider(coin0, coin1, provider, height);
+    return this.getSwapPoolProviderGrpcByRequest(request, timeout);
+  }
+
+  private urlSwapPoolProvider(request: SwapPoolProviderRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "swap_pool/" + request.coin0 + "/" + request.coin1 + "/" + request.provider, params);
+  }
+
+  private urlEvents(request: EventsRequest): string {
+    const params: Array<Record<string, string>> = [];
+    request.search.forEach(value => params.push({ search: value }));
+    return this.url(this.nodeUrl + "events/" + request.height, params);
+  }
+
   private urlCoinInfo(request: CoinInfoRequest): string {
     const params: Array<Record<string, string>> = [];
     if (request.height) params.push({ height: request.height.toString() });
     return this.url(this.nodeUrl + "coin_info/" + request.symbol, params);
+  }
+
+  private urlCoinInfoById(request: CoinIdRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "coin_info_by_id/" + request.id, params);
+  }
+
+  private urlPriceCommission(request: PriceCommissionRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "price_commissions", params);
+  }
+
+  private urlValidators(request: ValidatorsRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "validators", params);
   }
 
   private urlAddress(request: AddressRequest) {
@@ -222,17 +473,17 @@ class MinterHttpApi {
     return this.getCandidateGrpcByRequest(request, timeout);
   }
 
-  private httpGet(url: string, _timeout: number | null = null): Promise<Record<string, Array<any>>> {
+  private httpGet(url: string, timeout: number | null = null): Promise<Record<string, Array<any>>> {
+    const requestTimeout = timeout ?? this.httpOptions.timeout ?? undefined;
+    const headers = this.httpOptions.headers ? Object.assign({}, ...this.httpOptions.headers) : undefined;
     return new Promise<Record<string, Array<any>>>((resolve, reject) => {
       axios
-        .get(url)
+        .get(url, { timeout: requestTimeout, headers })
         .then(res => {
           resolve(res.data);
         })
         .catch(error => {
-          // console.debug(error.response);
-          reject(error.response.data);
-          reject();
+          reject(error.response?.data ?? error);
         });
     });
   }
