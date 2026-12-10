@@ -12,6 +12,7 @@ import {
   SwapFrom,
   BestTradeResponse,
   EstimateCoinSellRequest,
+  BestTradeRequest,
   CandidateResponse,
   CandidateRequest,
   CandidatesResponse,
@@ -165,6 +166,14 @@ class MinterApi {
       return this.minterGrpcApi!.getBestTradeGrpc(this.params.requestBestTrade(sell_coin, this.convertAmount.toPip(amount), buy_coin, type, max_depth, height), deadline);
     } else {
       return this.minterHttpApi!.getBestTradeGrpc(sell_coin, amount, buy_coin, type, max_depth, height, deadline);
+    }
+  }
+
+  public getBestTradeGrpcByRequest(request: BestTradeRequest, deadline: number | null = null): Promise<BestTradeResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getBestTradeGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getBestTradeGrpcByRequest(request, deadline);
     }
   }
 

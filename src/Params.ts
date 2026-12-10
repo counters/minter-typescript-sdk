@@ -75,8 +75,8 @@ class Params {
       amount: amount,
       buyCoin: buy_coin,
       type: type,
-      maxDepth: max_depth || undefined,
-      height: height || undefined
+      maxDepth: max_depth ?? undefined,
+      height: height ?? undefined
     });
   }
 
