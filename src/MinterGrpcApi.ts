@@ -10,11 +10,15 @@ import {
   CandidateResponse,
   CandidateRequest,
   CandidatesRequest,
-  CandidatesResponse
+  CandidatesResponse,
+  EventsRequest,
+  EventsResponse
 } from "./generated/proto/resources";
 import { ApiServiceClient } from "./generated/proto/api";
 import { credentials, Metadata } from "@grpc/grpc-js";
 import GrpcOptions from "./types/GrpcOptions";
+
+const MAX_RECEIVE_MESSAGE_LENGTH = 64 * 1024 * 1024;
 
 export default class MinterGrpcApi {
   private client: ApiServiceClient;
@@ -22,7 +26,9 @@ export default class MinterGrpcApi {
 
   constructor(grpcOptions: GrpcOptions) {
     this.grpcOptions = grpcOptions;
-    this.client = new ApiServiceClient(`${this.grpcOptions.hostname}:${this.grpcOptions.port}`, credentials.createInsecure());
+    this.client = new ApiServiceClient(`${this.grpcOptions.hostname}:${this.grpcOptions.port}`, credentials.createInsecure(), {
+      "grpc.max_receive_message_length": MAX_RECEIVE_MESSAGE_LENGTH
+    });
   }
 
   public getCoinInfoGrpc(request: CoinInfoRequest, deadline: number | null = null): Promise<CoinInfoResponse> {
@@ -80,6 +86,15 @@ export default class MinterGrpcApi {
   public getCandidatesGrpc(request: CandidatesRequest, deadline: number | null = null): Promise<CandidatesResponse> {
     return new Promise<CandidatesResponse>((resolve, reject) => {
       this.client.candidates(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getEventsGrpc(request: EventsRequest, deadline: number | null = null): Promise<EventsResponse> {
+    return new Promise<EventsResponse>((resolve, reject) => {
+      this.client.events(request, new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });

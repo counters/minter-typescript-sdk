@@ -9,6 +9,7 @@ import {
   Coin,
   CoinInfoResponse,
   EstimateCoinSellResponse,
+  EventsResponse,
   Multisig
 } from "./generated/proto/resources";
 import ConvertSwapFrom from "./convert/ConvertSwapFrom";
@@ -123,6 +124,12 @@ class JsonToGrpc {
   public Candidates(value: Record<string, any>): CandidatesResponse {
     const array: Array<CandidateResponse> = value.candidates.map((item: Record<string, any>) => this.Candidate(item));
     return CandidatesResponse.fromPartial({ candidates: array });
+  }
+
+  public Events(value: Record<string, any>): EventsResponse {
+    return EventsResponse.fromPartial({
+      events: value.events ?? []
+    });
   }
 
   private coinByJson(coin: any): Coin {

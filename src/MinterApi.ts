@@ -15,7 +15,9 @@ import {
   CandidateRequest,
   CandidatesResponse,
   BestTradeRequest_Type,
-  CandidatesRequest_CandidateStatus
+  CandidatesRequest_CandidateStatus,
+  EventsRequest,
+  EventsResponse
 } from "./generated/proto/resources";
 import Params from "./Params";
 import ConvertAmount from "./utils/ConvertAmount";
@@ -149,6 +151,22 @@ class MinterApi {
       return this.minterGrpcApi!.getCandidatesGrpc(this.params.requestCandidates(includeStakes, notShowStakes, candidateStatus, height), deadline);
     } else {
       return this.minterHttpApi!.getCandidatesGrpc(includeStakes, notShowStakes, candidateStatus, height, deadline);
+    }
+  }
+
+  public getEventsGrpc(height: number, search: string[] | null = null, deadline: number | null = null): Promise<EventsResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getEventsGrpc(this.params.requestEvents(height, search), deadline);
+    } else {
+      return this.minterHttpApi!.getEventsGrpc(height, search, deadline);
+    }
+  }
+
+  public getEventsGrpcByRequest(request: EventsRequest, deadline: number | null = null): Promise<EventsResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getEventsGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getEventsGrpcByRequest(request, deadline);
     }
   }
 }

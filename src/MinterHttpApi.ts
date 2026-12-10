@@ -12,6 +12,8 @@ import {
   CoinInfoResponse,
   EstimateCoinSellRequest,
   EstimateCoinSellResponse,
+  EventsRequest,
+  EventsResponse,
   SwapFrom,
   BestTradeRequest_Type,
   CandidatesRequest_CandidateStatus
@@ -129,6 +131,29 @@ class MinterHttpApi {
   ): Promise<BestTradeResponse> {
     const request = this.params.requestBestTrade(sell_coin, this.convertAmount.toPip(amount), buy_coin, type, max_depth, height);
     return this.getBestTradeGrpcByRequest(request, timeout);
+  }
+
+  public getEventsJsonByRequest(request: EventsRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlEvents(request), timeout);
+  }
+
+  public getEventsGrpcByRequest(request: EventsRequest, timeout: number | null = null): Promise<EventsResponse> {
+    return new Promise<EventsResponse>((resolve, reject) => {
+      this.getEventsJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.Events(value)))
+        .catch(reject);
+    });
+  }
+
+  public getEventsGrpc(height: number, search: string[] | null = null, timeout: number | null = null): Promise<EventsResponse> {
+    const request = this.params.requestEvents(height, search);
+    return this.getEventsGrpcByRequest(request, timeout);
+  }
+
+  private urlEvents(request: EventsRequest): string {
+    const params: Array<Record<string, string>> = [];
+    request.search.forEach(value => params.push({ search: value }));
+    return this.url(this.nodeUrl + "events/" + request.height, params);
   }
 
   private urlCoinInfo(request: CoinInfoRequest): string {

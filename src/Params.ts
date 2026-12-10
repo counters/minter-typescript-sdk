@@ -7,6 +7,7 @@ import {
   CandidatesRequest_CandidateStatus,
   CoinInfoRequest,
   EstimateCoinSellRequest,
+  EventsRequest,
   SwapFrom
 } from "./generated/proto/resources";
 
@@ -84,6 +85,13 @@ class Params {
       notShowStakes: notShowStakes || undefined,
       status: candidateStatus || undefined,
       height: height || undefined
+    });
+  }
+
+  public requestEvents(height: number, search: string[] | null = null): EventsRequest {
+    return EventsRequest.fromPartial({
+      height: height,
+      search: search ?? []
     });
   }
 }
