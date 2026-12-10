@@ -110,12 +110,8 @@ export default class MinterGrpcApi {
   }
 
   private getOptions(deadline: number | null = null) {
-    deadline = deadline ? deadline : this.grpcOptions.deadline;
-    if (deadline)
-      return {
-        deadline: new Date().setMilliseconds(new Date().getMilliseconds() + deadline)
-      };
-    else return {};
+    const value = deadline ?? this.grpcOptions.deadline;
+    return value ? { deadline: Date.now() + value } : {};
   }
 
   public getCandidateGrpc(request: CandidateRequest, deadline: number | null = null): Promise<CandidateResponse> {
