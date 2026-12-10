@@ -22,6 +22,7 @@ import {
   NetInfoResponse,
   PriceCommissionRequest,
   PriceCommissionResponse,
+  StatusResponse,
   SwapFrom,
   SwapPoolProviderRequest,
   SwapPoolRequest,
@@ -54,6 +55,18 @@ class MinterHttpApi {
   constructor(httpOptions: HttpOptions) {
     this.httpOptions = httpOptions;
     this.nodeUrl = httpOptions.raw;
+  }
+
+  public getStatusJson(timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.nodeUrl + "status", timeout);
+  }
+
+  public getStatusGrpc(timeout: number | null = null): Promise<StatusResponse> {
+    return new Promise<StatusResponse>((resolve, reject) => {
+      this.getStatusJson(timeout)
+        .then(value => resolve(this.jsonToGrpc.Status(value)))
+        .catch(reject);
+    });
   }
 
   public getNetInfoJson(timeout: number | null = null): Promise<Record<string, any>> {

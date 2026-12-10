@@ -21,6 +21,7 @@ import {
   NetInfoResponse,
   PriceCommissionRequest,
   PriceCommissionResponse,
+  StatusResponse,
   SwapPoolProviderRequest,
   SwapPoolRequest,
   SwapPoolResponse,
@@ -48,6 +49,15 @@ export default class MinterGrpcApi {
   public getNetInfoGrpc(deadline: number | null = null): Promise<NetInfoResponse> {
     return new Promise<NetInfoResponse>((resolve, reject) => {
       this.client.netInfo(Empty.fromPartial({}), new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getStatusGrpc(deadline: number | null = null): Promise<StatusResponse> {
+    return new Promise<StatusResponse>((resolve, reject) => {
+      this.client.status(Empty.fromPartial({}), new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });

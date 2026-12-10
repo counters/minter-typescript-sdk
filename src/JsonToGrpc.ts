@@ -22,6 +22,7 @@ import {
   NodeInfo_Other,
   NodeInfo_ProtocolVersion,
   PriceCommissionResponse,
+  StatusResponse,
   SwapPoolResponse,
   SwapPoolsResponse,
   SwapPoolsResponse_SwapPool,
@@ -44,6 +45,25 @@ class JsonToGrpc {
       ownerAddress: value.owner_address || undefined,
       mintable: value.mintable,
       burnable: value.burnable
+    });
+  }
+
+  public Status(value: Record<string, any>): StatusResponse {
+    return StatusResponse.fromPartial({
+      version: value.version,
+      network: value.network,
+      initialHeight: Number(value.initial_height),
+      latestBlockHash: value.latest_block_hash,
+      latestAppHash: value.latest_app_hash,
+      latestBlockHeight: Number(value.latest_block_height),
+      latestBlockTime: value.latest_block_time,
+      keepLastStates: Number(value.keep_last_states),
+      totalSlashed: value.total_slashed,
+      currentEmission: value.current_emission,
+      catchingUp: value.catching_up,
+      publicKey: value.public_key,
+      nodeId: value.node_id,
+      moniker: value.moniker
     });
   }
 

@@ -27,6 +27,7 @@ import {
   NetInfoResponse,
   PriceCommissionRequest,
   PriceCommissionResponse,
+  StatusResponse,
   SwapPoolProviderRequest,
   SwapPoolRequest,
   SwapPoolResponse,
@@ -104,6 +105,14 @@ class MinterApi {
       return this.minterGrpcApi!.getPriceCommissionGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getPriceCommissionGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getStatusGrpc(deadline: number | null = null): Promise<StatusResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getStatusGrpc(deadline);
+    } else {
+      return this.minterHttpApi!.getStatusGrpc(deadline);
     }
   }
 
