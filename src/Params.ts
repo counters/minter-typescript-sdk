@@ -5,6 +5,7 @@ import {
   CandidateRequest,
   CandidatesRequest,
   CandidatesRequest_CandidateStatus,
+  CoinIdRequest,
   CoinInfoRequest,
   EstimateCoinSellRequest,
   EventsRequest,
@@ -21,6 +22,13 @@ class Params {
     return CoinInfoRequest.fromPartial({
       symbol: symbol,
       height: height || undefined
+    });
+  }
+
+  public requestCoinInfoById(id: number, height: number | null = null): CoinIdRequest {
+    return CoinIdRequest.fromPartial({
+      id: id,
+      height: height ?? undefined
     });
   }
 

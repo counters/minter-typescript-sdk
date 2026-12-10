@@ -5,6 +5,7 @@ import MinterGrpcApi from "./MinterGrpcApi";
 import {
   CoinInfoResponse,
   CoinInfoRequest,
+  CoinIdRequest,
   AddressResponse,
   AddressRequest,
   EstimateCoinSellResponse,
@@ -67,6 +68,22 @@ class MinterApi {
       return this.minterGrpcApi!.getCoinInfoGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getCoinInfoGrpcRequest(request, deadline);
+    }
+  }
+
+  public getCoinInfoByIdGrpc(id: number, height: number | null = null, deadline: number | null = null): Promise<CoinInfoResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getCoinInfoByIdGrpc(this.params.requestCoinInfoById(id, height), deadline);
+    } else {
+      return this.minterHttpApi!.getCoinInfoByIdGrpc(id, height, deadline);
+    }
+  }
+
+  public getCoinInfoByIdGrpcByRequest(request: CoinIdRequest, deadline: number | null = null): Promise<CoinInfoResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getCoinInfoByIdGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getCoinInfoByIdGrpcByRequest(request, deadline);
     }
   }
 

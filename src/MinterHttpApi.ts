@@ -10,6 +10,7 @@ import {
   CandidatesResponse,
   CoinInfoRequest,
   CoinInfoResponse,
+  CoinIdRequest,
   EstimateCoinSellRequest,
   EstimateCoinSellResponse,
   EventsRequest,
@@ -89,6 +90,23 @@ class MinterHttpApi {
   public getCoinInfoJson(symbol: string, height: number | null = null, timeout: number | null = null): Promise<Record<string, any>> {
     const request = this.params.requestCoinInfo(symbol, height);
     return this.httpGet(this.urlCoinInfo(request), timeout);
+  }
+
+  public getCoinInfoByIdJsonByRequest(request: CoinIdRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlCoinInfoById(request), timeout);
+  }
+
+  public getCoinInfoByIdGrpcByRequest(request: CoinIdRequest, timeout: number | null = null): Promise<CoinInfoResponse> {
+    return new Promise<CoinInfoResponse>((resolve, reject) => {
+      this.getCoinInfoByIdJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.CoinInfo(value)))
+        .catch(reject);
+    });
+  }
+
+  public getCoinInfoByIdGrpc(id: number, height: number | null = null, timeout: number | null = null): Promise<CoinInfoResponse> {
+    const request = this.params.requestCoinInfoById(id, height);
+    return this.getCoinInfoByIdGrpcByRequest(request, timeout);
   }
 
   public estimateCoinSellJsonByRequest(request: EstimateCoinSellRequest, timeout: number | null = null): Promise<Record<string, any>> {
@@ -286,6 +304,12 @@ class MinterHttpApi {
     const params: Array<Record<string, string>> = [];
     if (request.height) params.push({ height: request.height.toString() });
     return this.url(this.nodeUrl + "coin_info/" + request.symbol, params);
+  }
+
+  private urlCoinInfoById(request: CoinIdRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "coin_info_by_id/" + request.id, params);
   }
 
   private urlAddress(request: AddressRequest) {

@@ -1,4 +1,5 @@
 import {
+  CoinIdRequest,
   CoinInfoRequest,
   CoinInfoResponse,
   AddressRequest,
@@ -43,6 +44,15 @@ export default class MinterGrpcApi {
   public getCoinInfoGrpc(request: CoinInfoRequest, deadline: number | null = null): Promise<CoinInfoResponse> {
     return new Promise<CoinInfoResponse>((resolve, reject) => {
       this.client.coinInfo(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getCoinInfoByIdGrpc(request: CoinIdRequest, deadline: number | null = null): Promise<CoinInfoResponse> {
+    return new Promise<CoinInfoResponse>((resolve, reject) => {
+      this.client.coinInfoById(request, new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });
