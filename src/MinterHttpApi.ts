@@ -19,6 +19,8 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  PriceCommissionRequest,
+  PriceCommissionResponse,
   SwapFrom,
   SwapPoolProviderRequest,
   SwapPoolRequest,
@@ -107,6 +109,23 @@ class MinterHttpApi {
   public getCoinInfoByIdGrpc(id: number, height: number | null = null, timeout: number | null = null): Promise<CoinInfoResponse> {
     const request = this.params.requestCoinInfoById(id, height);
     return this.getCoinInfoByIdGrpcByRequest(request, timeout);
+  }
+
+  public getPriceCommissionJsonByRequest(request: PriceCommissionRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlPriceCommission(request), timeout);
+  }
+
+  public getPriceCommissionGrpcByRequest(request: PriceCommissionRequest, timeout: number | null = null): Promise<PriceCommissionResponse> {
+    return new Promise<PriceCommissionResponse>((resolve, reject) => {
+      this.getPriceCommissionJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.PriceCommission(value)))
+        .catch(reject);
+    });
+  }
+
+  public getPriceCommissionGrpc(height: number | null = null, timeout: number | null = null): Promise<PriceCommissionResponse> {
+    const request = this.params.requestPriceCommission(height);
+    return this.getPriceCommissionGrpcByRequest(request, timeout);
   }
 
   public estimateCoinSellJsonByRequest(request: EstimateCoinSellRequest, timeout: number | null = null): Promise<Record<string, any>> {
@@ -310,6 +329,12 @@ class MinterHttpApi {
     const params: Array<Record<string, string>> = [];
     if (request.height) params.push({ height: request.height.toString() });
     return this.url(this.nodeUrl + "coin_info_by_id/" + request.id, params);
+  }
+
+  private urlPriceCommission(request: PriceCommissionRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "price_commissions", params);
   }
 
   private urlAddress(request: AddressRequest) {

@@ -18,6 +18,8 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  PriceCommissionRequest,
+  PriceCommissionResponse,
   SwapPoolProviderRequest,
   SwapPoolRequest,
   SwapPoolResponse,
@@ -159,6 +161,15 @@ export default class MinterGrpcApi {
   public getSwapPoolProviderGrpc(request: SwapPoolProviderRequest, deadline: number | null = null): Promise<SwapPoolResponse> {
     return new Promise<SwapPoolResponse>((resolve, reject) => {
       this.client.swapPoolProvider(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getPriceCommissionGrpc(request: PriceCommissionRequest, deadline: number | null = null): Promise<PriceCommissionResponse> {
+    return new Promise<PriceCommissionResponse>((resolve, reject) => {
+      this.client.priceCommission(request, new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });

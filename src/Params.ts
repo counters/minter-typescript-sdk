@@ -11,6 +11,7 @@ import {
   EventsRequest,
   LimitOrderRequest,
   LimitOrdersRequest,
+  PriceCommissionRequest,
   SwapFrom,
   SwapPoolProviderRequest,
   SwapPoolRequest,
@@ -142,6 +143,12 @@ class Params {
       coin0: coin0,
       coin1: coin1,
       provider: provider,
+      height: height ?? undefined
+    });
+  }
+
+  public requestPriceCommission(height: number | null = null): PriceCommissionRequest {
+    return PriceCommissionRequest.fromPartial({
       height: height ?? undefined
     });
   }

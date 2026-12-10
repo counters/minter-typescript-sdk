@@ -23,6 +23,8 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  PriceCommissionRequest,
+  PriceCommissionResponse,
   SwapPoolProviderRequest,
   SwapPoolRequest,
   SwapPoolResponse,
@@ -84,6 +86,22 @@ class MinterApi {
       return this.minterGrpcApi!.getCoinInfoByIdGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getCoinInfoByIdGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getPriceCommissionGrpc(height: number | null = null, deadline: number | null = null): Promise<PriceCommissionResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getPriceCommissionGrpc(this.params.requestPriceCommission(height), deadline);
+    } else {
+      return this.minterHttpApi!.getPriceCommissionGrpc(height, deadline);
+    }
+  }
+
+  public getPriceCommissionGrpcByRequest(request: PriceCommissionRequest, deadline: number | null = null): Promise<PriceCommissionResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getPriceCommissionGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getPriceCommissionGrpcByRequest(request, deadline);
     }
   }
 
