@@ -23,7 +23,9 @@ import {
   LimitOrdersRequest,
   LimitOrdersResponse,
   SwapPoolRequest,
-  SwapPoolResponse
+  SwapPoolResponse,
+  SwapPoolsRequest,
+  SwapPoolsResponse
 } from "./generated/proto/resources";
 import Params from "./Params";
 import ConvertAmount from "./utils/ConvertAmount";
@@ -221,6 +223,22 @@ class MinterApi {
       return this.minterGrpcApi!.getSwapPoolGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getSwapPoolGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getSwapPoolsGrpc(height: number | null = null, orders = false, deadline: number | null = null): Promise<SwapPoolsResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getSwapPoolsGrpc(this.params.requestSwapPools(height, orders), deadline);
+    } else {
+      return this.minterHttpApi!.getSwapPoolsGrpc(height, orders, deadline);
+    }
+  }
+
+  public getSwapPoolsGrpcByRequest(request: SwapPoolsRequest, deadline: number | null = null): Promise<SwapPoolsResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getSwapPoolsGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getSwapPoolsGrpcByRequest(request, deadline);
     }
   }
 }

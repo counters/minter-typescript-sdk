@@ -13,7 +13,10 @@ import {
   LimitOrderResponse,
   LimitOrdersResponse,
   Multisig,
-  SwapPoolResponse
+  SwapPoolResponse,
+  SwapPoolsResponse,
+  SwapPoolsResponse_SwapPool,
+  SwapPoolsResponse_SwapPool_LimitOrder
 } from "./generated/proto/resources";
 import ConvertSwapFrom from "./convert/ConvertSwapFrom";
 
@@ -160,6 +163,39 @@ class JsonToGrpc {
       amount0: value.amount0,
       amount1: value.amount1,
       liquidity: value.liquidity
+    });
+  }
+
+  public SwapPools(value: Record<string, any>): SwapPoolsResponse {
+    const pools: Array<SwapPoolsResponse_SwapPool> = (value.pools ?? []).map((item: Record<string, any>) => this.swapPoolByJson(item));
+    return SwapPoolsResponse.fromPartial({ pools: pools });
+  }
+
+  private swapPoolByJson(value: Record<string, any>): SwapPoolsResponse_SwapPool {
+    const ordersSell: Array<SwapPoolsResponse_SwapPool_LimitOrder> = (value.orders_sell ?? []).map((item: Record<string, any>) => this.swapPoolOrderByJson(item));
+    const ordersBuy: Array<SwapPoolsResponse_SwapPool_LimitOrder> = (value.orders_buy ?? []).map((item: Record<string, any>) => this.swapPoolOrderByJson(item));
+
+    return SwapPoolsResponse_SwapPool.fromPartial({
+      id: Number(value.id),
+      price: value.price,
+      coin0: Number(value.coin0),
+      coin1: Number(value.coin1),
+      amount0: value.amount0,
+      amount1: value.amount1,
+      liquidity: value.liquidity,
+      ordersSell: ordersSell,
+      ordersBuy: ordersBuy
+    });
+  }
+
+  private swapPoolOrderByJson(value: Record<string, any>): SwapPoolsResponse_SwapPool_LimitOrder {
+    return SwapPoolsResponse_SwapPool_LimitOrder.fromPartial({
+      id: Number(value.id),
+      wantSell: value.want_sell,
+      wantBuy: value.want_buy,
+      price: value.price,
+      owner: value.owner,
+      height: Number(value.height)
     });
   }
 

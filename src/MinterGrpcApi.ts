@@ -18,7 +18,9 @@ import {
   LimitOrdersRequest,
   LimitOrdersResponse,
   SwapPoolRequest,
-  SwapPoolResponse
+  SwapPoolResponse,
+  SwapPoolsRequest,
+  SwapPoolsResponse
 } from "./generated/proto/resources";
 import { ApiServiceClient } from "./generated/proto/api";
 import { credentials, Metadata } from "@grpc/grpc-js";
@@ -128,6 +130,15 @@ export default class MinterGrpcApi {
   public getSwapPoolGrpc(request: SwapPoolRequest, deadline: number | null = null): Promise<SwapPoolResponse> {
     return new Promise<SwapPoolResponse>((resolve, reject) => {
       this.client.swapPool(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getSwapPoolsGrpc(request: SwapPoolsRequest, deadline: number | null = null): Promise<SwapPoolsResponse> {
+    return new Promise<SwapPoolsResponse>((resolve, reject) => {
+      this.client.swapPools(request, new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });
