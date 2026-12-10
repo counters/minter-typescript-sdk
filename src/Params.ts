@@ -10,7 +10,8 @@ import {
   EventsRequest,
   LimitOrderRequest,
   LimitOrdersRequest,
-  SwapFrom
+  SwapFrom,
+  SwapPoolRequest
 } from "./generated/proto/resources";
 
 class Params {
@@ -107,6 +108,14 @@ class Params {
   public requestLimitOrders(ids: number[], height: number | null = null): LimitOrdersRequest {
     return LimitOrdersRequest.fromPartial({
       ids: ids,
+      height: height ?? undefined
+    });
+  }
+
+  public requestSwapPool(coin0: number, coin1: number, height: number | null = null): SwapPoolRequest {
+    return SwapPoolRequest.fromPartial({
+      coin0: coin0,
+      coin1: coin1,
       height: height ?? undefined
     });
   }
