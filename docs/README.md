@@ -21,7 +21,11 @@ npm install minter-typescript-sdk
 ```ts
 import MinterApi, { HttpOptions } from "minter-typescript-sdk";
 
-const httpOptions: HttpOptions = { raw: "http://minter-api:8843/v2/", timeout: null, headers: null };
+const httpOptions: HttpOptions = {
+  raw: "http://minter-api:8843/v2/",
+  timeout: null,
+  headers: [{ Authorization: "Bearer eyJh___" }]
+};
 const minterApi = new MinterApi(null, httpOptions);
 ```
 

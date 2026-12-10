@@ -475,9 +475,10 @@ class MinterHttpApi {
 
   private httpGet(url: string, timeout: number | null = null): Promise<Record<string, Array<any>>> {
     const requestTimeout = timeout ?? this.httpOptions.timeout ?? undefined;
+    const headers = this.httpOptions.headers ? Object.assign({}, ...this.httpOptions.headers) : undefined;
     return new Promise<Record<string, Array<any>>>((resolve, reject) => {
       axios
-        .get(url, { timeout: requestTimeout })
+        .get(url, { timeout: requestTimeout, headers })
         .then(res => {
           resolve(res.data);
         })

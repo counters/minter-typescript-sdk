@@ -1,35 +1,24 @@
-import * as http from "http";
-import { AddressInfo } from "net";
 import MinterApi from "../../src";
+import TestHttpServer from "../support/TestHttpServer";
 
 const RESPONSE_DELAY_MS = 2000;
 const CALL_TIMEOUT_MS = 100;
 
-let server: http.Server;
-let baseUrl: string;
+let server: TestHttpServer;
 
-beforeAll(done => {
-  server = http.createServer((_request, response) => {
-    const timer = setTimeout(() => {
-      response.writeHead(200, { "Content-Type": "application/json" });
-      response.end(JSON.stringify({ version: "3.3.0", network: "minter-mainnet-5" }));
-    }, RESPONSE_DELAY_MS);
-    timer.unref();
-  });
-  server.listen(0, "127.0.0.1", () => {
-    const address = server.address() as AddressInfo;
-    baseUrl = `http://127.0.0.1:${address.port}/v2/`;
-    done();
-  });
+beforeAll(async () => {
+  server = await new TestHttpServer({
+    delayMs: RESPONSE_DELAY_MS,
+    body: { version: "3.3.0", network: "minter-mainnet-5" }
+  }).start();
 });
 
-afterAll(done => {
-  server.closeAllConnections();
-  server.close(done);
+afterAll(async () => {
+  await server.stop();
 });
 
 test("MinterApi().getStatusGrpc() applies HTTP timeout", async () => {
-  const minterApi = new MinterApi(null, { raw: baseUrl, timeout: null, headers: null });
+  const minterApi = new MinterApi(null, { raw: server.raw, timeout: null, headers: null });
 
   const started = Date.now();
   await expect(minterApi.getStatusGrpc(CALL_TIMEOUT_MS)).rejects.toBeDefined();
@@ -40,7 +29,7 @@ test("MinterApi().getStatusGrpc() applies HTTP timeout", async () => {
 }, 10000);
 
 test("MinterApi().getStatusGrpc() falls back to HttpOptions.timeout", async () => {
-  const minterApi = new MinterApi(null, { raw: baseUrl, timeout: CALL_TIMEOUT_MS, headers: null });
+  const minterApi = new MinterApi(null, { raw: server.raw, timeout: CALL_TIMEOUT_MS, headers: null });
 
   const started = Date.now();
   await expect(minterApi.getStatusGrpc()).rejects.toBeDefined();
