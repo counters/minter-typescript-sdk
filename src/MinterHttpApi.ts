@@ -473,17 +473,16 @@ class MinterHttpApi {
     return this.getCandidateGrpcByRequest(request, timeout);
   }
 
-  private httpGet(url: string, _timeout: number | null = null): Promise<Record<string, Array<any>>> {
+  private httpGet(url: string, timeout: number | null = null): Promise<Record<string, Array<any>>> {
+    const requestTimeout = timeout ?? this.httpOptions.timeout ?? undefined;
     return new Promise<Record<string, Array<any>>>((resolve, reject) => {
       axios
-        .get(url)
+        .get(url, { timeout: requestTimeout })
         .then(res => {
           resolve(res.data);
         })
         .catch(error => {
-          // console.debug(error.response);
-          reject(error.response.data);
-          reject();
+          reject(error.response?.data ?? error);
         });
     });
   }
