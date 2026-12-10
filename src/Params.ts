@@ -8,6 +8,8 @@ import {
   CoinInfoRequest,
   EstimateCoinSellRequest,
   EventsRequest,
+  LimitOrderRequest,
+  LimitOrdersRequest,
   SwapFrom
 } from "./generated/proto/resources";
 
@@ -92,6 +94,20 @@ class Params {
     return EventsRequest.fromPartial({
       height: height,
       search: search ?? []
+    });
+  }
+
+  public requestLimitOrder(orderId: number, height: number | null = null): LimitOrderRequest {
+    return LimitOrderRequest.fromPartial({
+      orderId: orderId,
+      height: height ?? undefined
+    });
+  }
+
+  public requestLimitOrders(ids: number[], height: number | null = null): LimitOrdersRequest {
+    return LimitOrdersRequest.fromPartial({
+      ids: ids,
+      height: height ?? undefined
     });
   }
 }

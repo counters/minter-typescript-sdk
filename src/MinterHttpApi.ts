@@ -14,6 +14,10 @@ import {
   EstimateCoinSellResponse,
   EventsRequest,
   EventsResponse,
+  LimitOrderRequest,
+  LimitOrderResponse,
+  LimitOrdersRequest,
+  LimitOrdersResponse,
   SwapFrom,
   BestTradeRequest_Type,
   CandidatesRequest_CandidateStatus
@@ -148,6 +152,53 @@ class MinterHttpApi {
   public getEventsGrpc(height: number, search: string[] | null = null, timeout: number | null = null): Promise<EventsResponse> {
     const request = this.params.requestEvents(height, search);
     return this.getEventsGrpcByRequest(request, timeout);
+  }
+
+  public getLimitOrderJsonByRequest(request: LimitOrderRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlLimitOrder(request), timeout);
+  }
+
+  public getLimitOrderGrpcByRequest(request: LimitOrderRequest, timeout: number | null = null): Promise<LimitOrderResponse> {
+    return new Promise<LimitOrderResponse>((resolve, reject) => {
+      this.getLimitOrderJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.LimitOrder(value)))
+        .catch(reject);
+    });
+  }
+
+  public getLimitOrderGrpc(orderId: number, height: number | null = null, timeout: number | null = null): Promise<LimitOrderResponse> {
+    const request = this.params.requestLimitOrder(orderId, height);
+    return this.getLimitOrderGrpcByRequest(request, timeout);
+  }
+
+  public getLimitOrdersJsonByRequest(request: LimitOrdersRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlLimitOrders(request), timeout);
+  }
+
+  public getLimitOrdersGrpcByRequest(request: LimitOrdersRequest, timeout: number | null = null): Promise<LimitOrdersResponse> {
+    return new Promise<LimitOrdersResponse>((resolve, reject) => {
+      this.getLimitOrdersJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.LimitOrders(value)))
+        .catch(reject);
+    });
+  }
+
+  public getLimitOrdersGrpc(ids: number[], height: number | null = null, timeout: number | null = null): Promise<LimitOrdersResponse> {
+    const request = this.params.requestLimitOrders(ids, height);
+    return this.getLimitOrdersGrpcByRequest(request, timeout);
+  }
+
+  private urlLimitOrder(request: LimitOrderRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "limit_order/" + request.orderId, params);
+  }
+
+  private urlLimitOrders(request: LimitOrdersRequest): string {
+    const params: Array<Record<string, string>> = [];
+    request.ids.forEach(id => params.push({ ids: id.toString() }));
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "limit_orders", params);
   }
 
   private urlEvents(request: EventsRequest): string {

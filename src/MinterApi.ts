@@ -17,7 +17,11 @@ import {
   BestTradeRequest_Type,
   CandidatesRequest_CandidateStatus,
   EventsRequest,
-  EventsResponse
+  EventsResponse,
+  LimitOrderRequest,
+  LimitOrderResponse,
+  LimitOrdersRequest,
+  LimitOrdersResponse
 } from "./generated/proto/resources";
 import Params from "./Params";
 import ConvertAmount from "./utils/ConvertAmount";
@@ -167,6 +171,38 @@ class MinterApi {
       return this.minterGrpcApi!.getEventsGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getEventsGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getLimitOrderGrpc(orderId: number, height: number | null = null, deadline: number | null = null): Promise<LimitOrderResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getLimitOrderGrpc(this.params.requestLimitOrder(orderId, height), deadline);
+    } else {
+      return this.minterHttpApi!.getLimitOrderGrpc(orderId, height, deadline);
+    }
+  }
+
+  public getLimitOrderGrpcByRequest(request: LimitOrderRequest, deadline: number | null = null): Promise<LimitOrderResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getLimitOrderGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getLimitOrderGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getLimitOrdersGrpc(ids: number[], height: number | null = null, deadline: number | null = null): Promise<LimitOrdersResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getLimitOrdersGrpc(this.params.requestLimitOrders(ids, height), deadline);
+    } else {
+      return this.minterHttpApi!.getLimitOrdersGrpc(ids, height, deadline);
+    }
+  }
+
+  public getLimitOrdersGrpcByRequest(request: LimitOrdersRequest, deadline: number | null = null): Promise<LimitOrdersResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getLimitOrdersGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getLimitOrdersGrpcByRequest(request, deadline);
     }
   }
 }

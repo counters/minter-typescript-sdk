@@ -10,6 +10,8 @@ import {
   CoinInfoResponse,
   EstimateCoinSellResponse,
   EventsResponse,
+  LimitOrderResponse,
+  LimitOrdersResponse,
   Multisig
 } from "./generated/proto/resources";
 import ConvertSwapFrom from "./convert/ConvertSwapFrom";
@@ -130,6 +132,24 @@ class JsonToGrpc {
     return EventsResponse.fromPartial({
       events: value.events ?? []
     });
+  }
+
+  public LimitOrder(value: Record<string, any>): LimitOrderResponse {
+    return LimitOrderResponse.fromPartial({
+      id: Number(value.id),
+      coinSell: this.coinByJson(value.coin_sell),
+      coinBuy: this.coinByJson(value.coin_buy),
+      wantSell: value.want_sell,
+      wantBuy: value.want_buy,
+      price: value.price,
+      owner: value.owner,
+      height: Number(value.height)
+    });
+  }
+
+  public LimitOrders(value: Record<string, any>): LimitOrdersResponse {
+    const orders: Array<LimitOrderResponse> = (value.orders ?? []).map((item: Record<string, any>) => this.LimitOrder(item));
+    return LimitOrdersResponse.fromPartial({ orders: orders });
   }
 
   private coinByJson(coin: any): Coin {

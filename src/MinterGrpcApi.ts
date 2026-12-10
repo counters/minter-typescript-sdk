@@ -12,7 +12,11 @@ import {
   CandidatesRequest,
   CandidatesResponse,
   EventsRequest,
-  EventsResponse
+  EventsResponse,
+  LimitOrderRequest,
+  LimitOrderResponse,
+  LimitOrdersRequest,
+  LimitOrdersResponse
 } from "./generated/proto/resources";
 import { ApiServiceClient } from "./generated/proto/api";
 import { credentials, Metadata } from "@grpc/grpc-js";
@@ -95,6 +99,24 @@ export default class MinterGrpcApi {
   public getEventsGrpc(request: EventsRequest, deadline: number | null = null): Promise<EventsResponse> {
     return new Promise<EventsResponse>((resolve, reject) => {
       this.client.events(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getLimitOrderGrpc(request: LimitOrderRequest, deadline: number | null = null): Promise<LimitOrderResponse> {
+    return new Promise<LimitOrderResponse>((resolve, reject) => {
+      this.client.limitOrder(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getLimitOrdersGrpc(request: LimitOrdersRequest, deadline: number | null = null): Promise<LimitOrdersResponse> {
+    return new Promise<LimitOrdersResponse>((resolve, reject) => {
+      this.client.limitOrders(request, new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });
