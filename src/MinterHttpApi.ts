@@ -29,6 +29,8 @@ import {
   SwapPoolResponse,
   SwapPoolsRequest,
   SwapPoolsResponse,
+  ValidatorsRequest,
+  ValidatorsResponse,
   BestTradeRequest_Type,
   CandidatesRequest_CandidateStatus
 } from "./generated/proto/resources";
@@ -152,6 +154,23 @@ class MinterHttpApi {
   public getPriceCommissionGrpc(height: number | null = null, timeout: number | null = null): Promise<PriceCommissionResponse> {
     const request = this.params.requestPriceCommission(height);
     return this.getPriceCommissionGrpcByRequest(request, timeout);
+  }
+
+  public getValidatorsJsonByRequest(request: ValidatorsRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlValidators(request), timeout);
+  }
+
+  public getValidatorsGrpcByRequest(request: ValidatorsRequest, timeout: number | null = null): Promise<ValidatorsResponse> {
+    return new Promise<ValidatorsResponse>((resolve, reject) => {
+      this.getValidatorsJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.Validators(value)))
+        .catch(reject);
+    });
+  }
+
+  public getValidatorsGrpc(height: number | null = null, timeout: number | null = null): Promise<ValidatorsResponse> {
+    const request = this.params.requestValidators(height);
+    return this.getValidatorsGrpcByRequest(request, timeout);
   }
 
   public estimateCoinSellJsonByRequest(request: EstimateCoinSellRequest, timeout: number | null = null): Promise<Record<string, any>> {
@@ -361,6 +380,12 @@ class MinterHttpApi {
     const params: Array<Record<string, string>> = [];
     if (request.height) params.push({ height: request.height.toString() });
     return this.url(this.nodeUrl + "price_commissions", params);
+  }
+
+  private urlValidators(request: ValidatorsRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "validators", params);
   }
 
   private urlAddress(request: AddressRequest) {

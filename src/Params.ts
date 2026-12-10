@@ -15,7 +15,8 @@ import {
   SwapFrom,
   SwapPoolProviderRequest,
   SwapPoolRequest,
-  SwapPoolsRequest
+  SwapPoolsRequest,
+  ValidatorsRequest
 } from "./generated/proto/resources";
 
 class Params {
@@ -149,6 +150,12 @@ class Params {
 
   public requestPriceCommission(height: number | null = null): PriceCommissionRequest {
     return PriceCommissionRequest.fromPartial({
+      height: height ?? undefined
+    });
+  }
+
+  public requestValidators(height: number | null = null): ValidatorsRequest {
+    return ValidatorsRequest.fromPartial({
       height: height ?? undefined
     });
   }

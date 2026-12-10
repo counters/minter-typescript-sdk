@@ -26,7 +26,9 @@ import {
   SwapPoolRequest,
   SwapPoolResponse,
   SwapPoolsRequest,
-  SwapPoolsResponse
+  SwapPoolsResponse,
+  ValidatorsRequest,
+  ValidatorsResponse
 } from "./generated/proto/resources";
 import { ApiServiceClient } from "./generated/proto/api";
 import { Empty } from "./generated/proto/google/protobuf/empty";
@@ -191,6 +193,15 @@ export default class MinterGrpcApi {
   public getPriceCommissionGrpc(request: PriceCommissionRequest, deadline: number | null = null): Promise<PriceCommissionResponse> {
     return new Promise<PriceCommissionResponse>((resolve, reject) => {
       this.client.priceCommission(request, new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
+    });
+  }
+
+  public getValidatorsGrpc(request: ValidatorsRequest, deadline: number | null = null): Promise<ValidatorsResponse> {
+    return new Promise<ValidatorsResponse>((resolve, reject) => {
+      this.client.validators(request, new Metadata(), this.getOptions(deadline), (err, response) => {
         if (err) reject(err);
         else resolve(response);
       });

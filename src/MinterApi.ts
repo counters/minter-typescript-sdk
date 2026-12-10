@@ -32,7 +32,9 @@ import {
   SwapPoolRequest,
   SwapPoolResponse,
   SwapPoolsRequest,
-  SwapPoolsResponse
+  SwapPoolsResponse,
+  ValidatorsRequest,
+  ValidatorsResponse
 } from "./generated/proto/resources";
 import Params from "./Params";
 import ConvertAmount from "./utils/ConvertAmount";
@@ -105,6 +107,22 @@ class MinterApi {
       return this.minterGrpcApi!.getPriceCommissionGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getPriceCommissionGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getValidatorsGrpc(height: number | null = null, deadline: number | null = null): Promise<ValidatorsResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getValidatorsGrpc(this.params.requestValidators(height), deadline);
+    } else {
+      return this.minterHttpApi!.getValidatorsGrpc(height, deadline);
+    }
+  }
+
+  public getValidatorsGrpcByRequest(request: ValidatorsRequest, deadline: number | null = null): Promise<ValidatorsResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getValidatorsGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getValidatorsGrpcByRequest(request, deadline);
     }
   }
 

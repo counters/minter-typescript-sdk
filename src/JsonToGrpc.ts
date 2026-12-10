@@ -26,7 +26,9 @@ import {
   SwapPoolResponse,
   SwapPoolsResponse,
   SwapPoolsResponse_SwapPool,
-  SwapPoolsResponse_SwapPool_LimitOrder
+  SwapPoolsResponse_SwapPool_LimitOrder,
+  ValidatorsResponse,
+  ValidatorsResponse_Result
 } from "./generated/proto/resources";
 import ConvertSwapFrom from "./convert/ConvertSwapFrom";
 
@@ -118,6 +120,16 @@ class JsonToGrpc {
       lockedStakeUntilBlock: value.locked_stake_until_block,
       multisig: multisig
     });
+  }
+
+  public Validators(value: Record<string, any>): ValidatorsResponse {
+    const validators: Array<ValidatorsResponse_Result> = (value.validators ?? []).map((item: Record<string, any>) =>
+      ValidatorsResponse_Result.fromPartial({
+        publicKey: item.public_key,
+        votingPower: Number(item.voting_power)
+      })
+    );
+    return ValidatorsResponse.fromPartial({ validators: validators });
   }
 
   public PriceCommission(value: Record<string, any>): PriceCommissionResponse {
