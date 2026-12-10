@@ -19,6 +19,7 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  NetInfoResponse,
   PriceCommissionRequest,
   PriceCommissionResponse,
   SwapFrom,
@@ -53,6 +54,18 @@ class MinterHttpApi {
   constructor(httpOptions: HttpOptions) {
     this.httpOptions = httpOptions;
     this.nodeUrl = httpOptions.raw;
+  }
+
+  public getNetInfoJson(timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.nodeUrl + "net_info", timeout);
+  }
+
+  public getNetInfoGrpc(timeout: number | null = null): Promise<NetInfoResponse> {
+    return new Promise<NetInfoResponse>((resolve, reject) => {
+      this.getNetInfoJson(timeout)
+        .then(value => resolve(this.jsonToGrpc.NetInfo(value)))
+        .catch(reject);
+    });
   }
 
   public getCoinInfoGrpc(symbol: string, height: number | null = null, timeout: number | null = null): Promise<CoinInfoResponse> {

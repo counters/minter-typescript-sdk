@@ -18,6 +18,7 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  NetInfoResponse,
   PriceCommissionRequest,
   PriceCommissionResponse,
   SwapPoolProviderRequest,
@@ -27,6 +28,7 @@ import {
   SwapPoolsResponse
 } from "./generated/proto/resources";
 import { ApiServiceClient } from "./generated/proto/api";
+import { Empty } from "./generated/proto/google/protobuf/empty";
 import { credentials, Metadata } from "@grpc/grpc-js";
 import GrpcOptions from "./types/GrpcOptions";
 
@@ -40,6 +42,15 @@ export default class MinterGrpcApi {
     this.grpcOptions = grpcOptions;
     this.client = new ApiServiceClient(`${this.grpcOptions.hostname}:${this.grpcOptions.port}`, credentials.createInsecure(), {
       "grpc.max_receive_message_length": MAX_RECEIVE_MESSAGE_LENGTH
+    });
+  }
+
+  public getNetInfoGrpc(deadline: number | null = null): Promise<NetInfoResponse> {
+    return new Promise<NetInfoResponse>((resolve, reject) => {
+      this.client.netInfo(Empty.fromPartial({}), new Metadata(), this.getOptions(deadline), (err, response) => {
+        if (err) reject(err);
+        else resolve(response);
+      });
     });
   }
 

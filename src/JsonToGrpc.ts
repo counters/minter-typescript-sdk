@@ -13,6 +13,14 @@ import {
   LimitOrderResponse,
   LimitOrdersResponse,
   Multisig,
+  NetInfoResponse,
+  NetInfoResponse_Peer,
+  NetInfoResponse_Peer_ConnectionStatus,
+  NetInfoResponse_Peer_ConnectionStatus_Channel,
+  NetInfoResponse_Peer_ConnectionStatus_Monitor,
+  NodeInfo,
+  NodeInfo_Other,
+  NodeInfo_ProtocolVersion,
   PriceCommissionResponse,
   SwapPoolResponse,
   SwapPoolsResponse,
@@ -36,6 +44,16 @@ class JsonToGrpc {
       ownerAddress: value.owner_address || undefined,
       mintable: value.mintable,
       burnable: value.burnable
+    });
+  }
+
+  public NetInfo(value: Record<string, any>): NetInfoResponse {
+    const peers: Array<NetInfoResponse_Peer> = (value.peers ?? []).map((item: Record<string, any>) => this.netInfoPeerByJson(item));
+    return NetInfoResponse.fromPartial({
+      listening: value.listening,
+      listeners: value.listeners ?? [],
+      countPeers: Number(value.count_peers),
+      peers: peers
     });
   }
 
@@ -251,6 +269,73 @@ class JsonToGrpc {
       price: value.price,
       owner: value.owner,
       height: Number(value.height)
+    });
+  }
+
+  private netInfoPeerByJson(value: Record<string, any>): NetInfoResponse_Peer {
+    return NetInfoResponse_Peer.fromPartial({
+      latestBlockHeight: value.latest_block_height == null ? undefined : Number(value.latest_block_height),
+      nodeInfo: value.node_info ? this.nodeInfoByJson(value.node_info) : undefined,
+      isOutbound: value.is_outbound,
+      connectionStatus: value.connection_status ? this.netInfoConnectionStatusByJson(value.connection_status) : undefined,
+      remoteIp: value.remote_ip
+    });
+  }
+
+  private nodeInfoByJson(value: Record<string, any>): NodeInfo {
+    return NodeInfo.fromPartial({
+      protocolVersion: value.protocol_version
+        ? NodeInfo_ProtocolVersion.fromPartial({
+            p2p: Number(value.protocol_version.p2p),
+            block: Number(value.protocol_version.block),
+            app: Number(value.protocol_version.app)
+          })
+        : undefined,
+      id: value.id,
+      listenAddr: value.listen_addr,
+      network: value.network,
+      version: value.version,
+      channels: value.channels,
+      moniker: value.moniker,
+      other: value.other ? NodeInfo_Other.fromPartial({ txIndex: value.other.tx_index, rpcAddress: value.other.rpc_address }) : undefined
+    });
+  }
+
+  private netInfoConnectionStatusByJson(value: Record<string, any>): NetInfoResponse_Peer_ConnectionStatus {
+    const channels: Array<NetInfoResponse_Peer_ConnectionStatus_Channel> = (value.channels ?? []).map((item: Record<string, any>) => this.netInfoChannelByJson(item));
+    return NetInfoResponse_Peer_ConnectionStatus.fromPartial({
+      duration: Number(value.duration),
+      SendMonitor: value.SendMonitor ? this.netInfoMonitorByJson(value.SendMonitor) : undefined,
+      RecvMonitor: value.RecvMonitor ? this.netInfoMonitorByJson(value.RecvMonitor) : undefined,
+      channels: channels
+    });
+  }
+
+  private netInfoMonitorByJson(value: Record<string, any>): NetInfoResponse_Peer_ConnectionStatus_Monitor {
+    return NetInfoResponse_Peer_ConnectionStatus_Monitor.fromPartial({
+      active: value.active,
+      start: value.start,
+      duration: Number(value.duration),
+      idle: Number(value.idle),
+      bytes: Number(value.bytes),
+      samples: Number(value.samples),
+      instRate: Number(value.inst_rate),
+      curRate: Number(value.cur_rate),
+      avgRate: Number(value.avg_rate),
+      peakRate: Number(value.peak_rate),
+      bytesRem: Number(value.bytes_rem),
+      timeRem: Number(value.time_rem),
+      progress: Number(value.progress)
+    });
+  }
+
+  private netInfoChannelByJson(value: Record<string, any>): NetInfoResponse_Peer_ConnectionStatus_Channel {
+    return NetInfoResponse_Peer_ConnectionStatus_Channel.fromPartial({
+      id: Number(value.id),
+      sendQueueCapacity: Number(value.send_queue_capacity),
+      sendQueueSize: Number(value.send_queue_size),
+      priority: Number(value.priority),
+      recentlySent: Number(value.recently_sent)
     });
   }
 

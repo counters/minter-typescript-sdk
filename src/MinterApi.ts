@@ -24,6 +24,7 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  NetInfoResponse,
   PriceCommissionRequest,
   PriceCommissionResponse,
   SwapPoolProviderRequest,
@@ -103,6 +104,14 @@ class MinterApi {
       return this.minterGrpcApi!.getPriceCommissionGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getPriceCommissionGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getNetInfoGrpc(deadline: number | null = null): Promise<NetInfoResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getNetInfoGrpc(deadline);
+    } else {
+      return this.minterHttpApi!.getNetInfoGrpc(deadline);
     }
   }
 
