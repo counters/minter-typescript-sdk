@@ -22,6 +22,7 @@ import {
   LimitOrderResponse,
   LimitOrdersRequest,
   LimitOrdersResponse,
+  SwapPoolProviderRequest,
   SwapPoolRequest,
   SwapPoolResponse,
   SwapPoolsRequest,
@@ -239,6 +240,22 @@ class MinterApi {
       return this.minterGrpcApi!.getSwapPoolsGrpc(request, deadline);
     } else {
       return this.minterHttpApi!.getSwapPoolsGrpcByRequest(request, deadline);
+    }
+  }
+
+  public getSwapPoolProviderGrpc(coin0: number, coin1: number, provider: string, height: number | null = null, deadline: number | null = null): Promise<SwapPoolResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getSwapPoolProviderGrpc(this.params.requestSwapPoolProvider(coin0, coin1, provider, height), deadline);
+    } else {
+      return this.minterHttpApi!.getSwapPoolProviderGrpc(coin0, coin1, provider, height, deadline);
+    }
+  }
+
+  public getSwapPoolProviderGrpcByRequest(request: SwapPoolProviderRequest, deadline: number | null = null): Promise<SwapPoolResponse> {
+    if (this.grpcOptions) {
+      return this.minterGrpcApi!.getSwapPoolProviderGrpc(request, deadline);
+    } else {
+      return this.minterHttpApi!.getSwapPoolProviderGrpcByRequest(request, deadline);
     }
   }
 }

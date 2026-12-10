@@ -19,6 +19,7 @@ import {
   LimitOrdersRequest,
   LimitOrdersResponse,
   SwapFrom,
+  SwapPoolProviderRequest,
   SwapPoolRequest,
   SwapPoolResponse,
   SwapPoolsRequest,
@@ -250,6 +251,29 @@ class MinterHttpApi {
     if (request.height) params.push({ height: request.height.toString() });
     if (request.orders) params.push({ orders: "true" });
     return this.url(this.nodeUrl + "swap_pools", params);
+  }
+
+  public getSwapPoolProviderJsonByRequest(request: SwapPoolProviderRequest, timeout: number | null = null): Promise<Record<string, any>> {
+    return this.httpGet(this.urlSwapPoolProvider(request), timeout);
+  }
+
+  public getSwapPoolProviderGrpcByRequest(request: SwapPoolProviderRequest, timeout: number | null = null): Promise<SwapPoolResponse> {
+    return new Promise<SwapPoolResponse>((resolve, reject) => {
+      this.getSwapPoolProviderJsonByRequest(request, timeout)
+        .then(value => resolve(this.jsonToGrpc.SwapPool(value)))
+        .catch(reject);
+    });
+  }
+
+  public getSwapPoolProviderGrpc(coin0: number, coin1: number, provider: string, height: number | null = null, timeout: number | null = null): Promise<SwapPoolResponse> {
+    const request = this.params.requestSwapPoolProvider(coin0, coin1, provider, height);
+    return this.getSwapPoolProviderGrpcByRequest(request, timeout);
+  }
+
+  private urlSwapPoolProvider(request: SwapPoolProviderRequest): string {
+    const params: Array<Record<string, string>> = [];
+    if (request.height) params.push({ height: request.height.toString() });
+    return this.url(this.nodeUrl + "swap_pool/" + request.coin0 + "/" + request.coin1 + "/" + request.provider, params);
   }
 
   private urlEvents(request: EventsRequest): string {
